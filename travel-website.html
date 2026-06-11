@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SwiftRide Travels – Cab & Travel Booking | Vijayawada</title>
+<meta name="description" content="Book reliable cab and travel services in Vijayawada. Local rides, outstation trips, airport transfers, and tour packages at affordable rates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #F4B400;
+    --yellow-dark: #d9a000;
+    --yellow-light: #fff7e0;
+    --black: #1A1A1A;
+    --charcoal: #2d2d2d;
+    --gray: #F5F5F5;
+    --gray-mid: #e0e0e0;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 70px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--yellow);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo span {
+    font-size: 1.3rem; font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span em { color: var(--yellow); font-style: normal; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: #ccc; text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow); color: var(--black);
+    padding: 10px 22px; border-radius: 50px;
+    font-weight: 700; font-size: 0.88rem;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 92vh;
+    background: linear-gradient(135deg, var(--black) 55%, #2a1f00 100%);
+    display: flex; align-items: center;
+    padding: 0 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-shape {
+    position: absolute; right: -80px; top: -80px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(244,180,0,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-content { max-width: 600px; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(244,180,0,0.15);
+    border: 1px solid rgba(244,180,0,0.35);
+    color: var(--yellow);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  .hero-badge::before { content: "●"; font-size: 0.5rem; }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    letter-spacing: -1px;
+  }
+  h1 .accent { color: var(--yellow); display: block; }
+  .hero-sub {
+    font-size: 1.05rem; color: #aaa;
+    line-height: 1.7; margin-bottom: 2.2rem;
+    font-weight: 400;
+    font-family: 'Roboto', sans-serif;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--yellow); color: var(--black);
+    padding: 14px 32px; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(244,180,0,0.35);
+  }
+  .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 6px 28px rgba(244,180,0,0.45); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 14px 28px; border-radius: 50px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.25); cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+  }
+  .stat { }
+  .stat-num { font-size: 1.9rem; font-weight: 900; color: var(--yellow); line-height: 1; }
+  .stat-label { font-size: 0.78rem; color: #888; margin-top: 2px; }
+  .hero-car-visual {
+    position: absolute; right: 4vw; bottom: 0;
+    width: clamp(300px, 42vw, 600px);
+    display: flex; align-items: flex-end; justify-content: center;
+    pointer-events: none; z-index: 0;
+  }
+  .car-svg { width: 100%; }
+
+  /* ── BOOKING STRIP ── */
+  .booking-strip {
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius);
+    margin: -40px 5vw 0;
+    position: relative; z-index: 10;
+    padding: 28px 32px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 16px; align-items: end;
+  }
+  .book-field label {
+    display: block; font-size: 0.73rem; font-weight: 700;
+    color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 0.8px; margin-bottom: 7px;
+  }
+  .book-field input, .book-field select {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--gray-mid);
+    border-radius: 8px; font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem; background: var(--gray);
+    color: var(--black); transition: border-color 0.2s;
+    outline: none;
+  }
+  .book-field input:focus, .book-field select:focus { border-color: var(--yellow); background: #fff; }
+  .book-submit {
+    background: var(--yellow); color: var(--black);
+    padding: 12px 28px; border-radius: 8px;
+    font-weight: 700; font-size: 0.9rem;
+    border: none; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(244,180,0,0.3);
+  }
+  .book-submit:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 5vw; }
+  .section-label {
+    display: inline-block;
+    background: var(--yellow-light); color: #b07d00;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 50px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+    font-weight: 800; line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.6rem;
+  }
+  .section-sub {
+    color: var(--text-muted); font-size: 1rem;
+    line-height: 1.6; max-width: 560px;
+    font-family: 'Roboto', sans-serif;
+  }
+  .section-header { margin-bottom: 50px; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--gray); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 26px;
+    transition: all 0.25s;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--yellow);
+  }
+  .svc-icon {
+    width: 56px; height: 56px;
+    background: var(--yellow-light);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 18px;
+    transition: background 0.2s;
+  }
+  .service-card:hover .svc-icon { background: var(--yellow); }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .service-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; font-family: 'Roboto', sans-serif; }
+  .svc-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: var(--yellow-dark); font-size: 0.83rem; font-weight: 700;
+    margin-top: 14px; text-decoration: none; transition: gap 0.2s;
+  }
+  .svc-link:hover { gap: 8px; }
+
+  /* ── FLEET ── */
+  #fleet .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 28px;
+  }
+  .fleet-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--white);
+    border: 1.5px solid var(--gray-mid);
+    transition: all 0.25s;
+  }
+  .fleet-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--yellow); }
+  .fleet-img {
+    height: 180px; background: var(--gray);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .fleet-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--yellow); color: var(--black);
+    font-size: 0.7rem; font-weight: 700; padding: 4px 10px;
+    border-radius: 50px; letter-spacing: 0.5px;
+  }
+  .fleet-info { padding: 20px 22px; }
+  .fleet-info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+  .fleet-type { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; font-family: 'Roboto', sans-serif; }
+  .fleet-specs {
+    display: flex; gap: 16px; margin-bottom: 16px;
+  }
+  .spec {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 0.8rem; color: var(--charcoal); font-weight: 500;
+  }
+  .spec-icon { font-size: 1rem; }
+  .fleet-price {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 14px; border-top: 1px solid var(--gray-mid);
+  }
+  .price-tag { font-size: 1.2rem; font-weight: 800; color: var(--black); }
+  .price-tag span { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+  .fleet-book {
+    background: var(--yellow); color: var(--black);
+    padding: 8px 18px; border-radius: 50px;
+    font-weight: 700; font-size: 0.82rem;
+    border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .fleet-book:hover { background: var(--yellow-dark); transform: scale(1.04); }
+
+  /* ── WHY US ── */
+  #why { background: var(--black); color: var(--white); }
+  #why .section-label { background: rgba(244,180,0,0.15); color: var(--yellow); }
+  #why h2 { color: var(--white); }
+  #why .section-sub { color: #aaa; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 28px; margin-top: 10px;
+  }
+  .why-item {
+    padding: 28px;
+    background: rgba(255,255,255,0.04);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.25s;
+  }
+  .why-item:hover {
+    background: rgba(244,180,0,0.08);
+    border-color: rgba(244,180,0,0.3);
+    transform: translateY(-4px);
+  }
+  .why-num {
+    font-size: 2.5rem; font-weight: 900; color: var(--yellow);
+    line-height: 1; margin-bottom: 12px; opacity: 0.5;
+  }
+  .why-item h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .why-item p { font-size: 0.83rem; color: #888; line-height: 1.65; font-family: 'Roboto', sans-serif; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--gray); }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 28px; border: 1.5px solid var(--gray-mid);
+    transition: all 0.2s;
+  }
+  .testi-card:hover { box-shadow: var(--shadow); border-color: var(--yellow); }
+  .stars { color: var(--yellow); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-text {
+    font-size: 0.9rem; color: var(--charcoal); line-height: 1.7;
+    font-family: 'Roboto', sans-serif;
+    margin-bottom: 18px; font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--yellow); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1rem; color: var(--black); flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; font-size: 0.9rem; }
+  .author-city { font-size: 0.78rem; color: var(--text-muted); font-family: 'Roboto', sans-serif; }
+
+  /* ── DESTINATIONS ── */
+  #destinations { background: var(--white); }
+  .dest-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .dest-card {
+    background: var(--gray); border-radius: var(--radius);
+    padding: 20px 16px; text-align: center;
+    transition: all 0.2s; cursor: pointer;
+    border: 1.5px solid transparent;
+  }
+  .dest-card:hover { border-color: var(--yellow); background: var(--yellow-light); transform: translateY(-3px); }
+  .dest-icon { font-size: 2rem; margin-bottom: 8px; }
+  .dest-name { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .dest-dist { font-size: 0.75rem; color: var(--text-muted); font-family: 'Roboto', sans-serif; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--black); color: var(--white); }
+  #contact h2 { color: var(--white); }
+  #contact .section-label { background: rgba(244,180,0,0.15); color: var(--yellow); }
+  #contact .section-sub { color: #aaa; }
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1.3fr;
+    gap: 60px; align-items: start;
+  }
+  .contact-info { }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 28px;
+  }
+  .c-icon {
+    width: 46px; height: 46px; flex-shrink: 0;
+    background: rgba(244,180,0,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .c-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 3px; }
+  .c-val { font-size: 0.95rem; color: var(--white); font-weight: 600; }
+  .contact-form { }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 7px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 16px;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 8px; color: var(--white);
+    font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #666; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--yellow); }
+  .form-group select option { background: var(--black); }
+  .form-submit {
+    width: 100%; padding: 15px;
+    background: var(--yellow); color: var(--black);
+    border: none; border-radius: 8px;
+    font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .form-submit:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111; color: #aaa;
+    padding: 50px 5vw 24px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: 40px; margin-bottom: 40px;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-top: 14px; font-family: 'Roboto', sans-serif; }
+  .footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 9px; }
+  .footer-col ul a { color: #aaa; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; font-family: 'Roboto', sans-serif; }
+  .footer-col ul a:hover { color: var(--yellow); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom p { font-size: 0.82rem; }
+  .social-row { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; text-decoration: none; color: #aaa;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { background: var(--yellow); color: var(--black); }
+
+  /* ── FLOATING BUTTONS ── */
+  .float-btns {
+    position: fixed; bottom: 28px; right: 24px; z-index: 999;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .float-wa, .float-call {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    transition: all 0.2s;
+  }
+  .float-wa { background: #25D366; color: white; }
+  .float-call { background: var(--yellow); color: var(--black); }
+  .float-wa:hover, .float-call:hover { transform: scale(1.12); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .booking-strip {
+      grid-template-columns: 1fr 1fr;
+      margin: -20px 3vw 0;
+      padding: 20px 20px;
+    }
+    .book-submit { grid-column: 1 / -1; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-car-visual { display: none; }
+  }
+  @media (max-width: 650px) {
+    nav { padding: 0 4vw; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 60px 4vw; }
+    .booking-strip { grid-template-columns: 1fr; margin: 0 3vw; border-radius: 0 0 12px 12px; }
+    .hero-stats { gap: 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile nav open */
+  nav.open .nav-links, nav.open .nav-cta {
+    display: flex; flex-direction: column;
+    position: fixed; top: 70px; left: 0; right: 0;
+    background: var(--black);
+    padding: 20px 5vw 30px;
+    gap: 16px;
+    z-index: 99;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  nav.open .nav-cta { width: max-content; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">🚕</div>
+    <span>Swift<em>Ride</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#fleet">Fleet</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('mainNav').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-shape"></div>
+  <div class="hero-content reveal">
+    <div class="hero-badge">Trusted Since 2010 · Andhra Pradesh's #1 Cab Service</div>
+    <h1>
+      Your Journey,<br>
+      <span class="accent">Our Priority.</span>
+    </h1>
+    <p class="hero-sub">Safe, reliable, and comfortable cab services across Vijayawada, Andhra Pradesh. Local, outstation, airport transfers — we've got every trip covered.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">📞 Book a Ride</a>
+      <a href="#fleet" class="btn-outline">View Our Fleet →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">On-Time Rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Cars in Fleet</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">14yr</div>
+        <div class="stat-label">Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-car-visual" aria-hidden="true">
+    <svg class="car-svg" viewBox="0 0 560 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Road shadow -->
+      <ellipse cx="280" cy="285" rx="230" ry="16" fill="rgba(0,0,0,0.45)"/>
+      <!-- Car body -->
+      <rect x="60" y="140" width="440" height="120" rx="24" fill="#2d2d2d"/>
+      <!-- Car roof -->
+      <path d="M140 140 C155 90 200 65 280 60 C360 65 405 90 420 140Z" fill="#3a3a3a"/>
+      <!-- Windows -->
+      <path d="M160 140 C168 108 192 88 224 85 L224 140Z" fill="#87CEEB" opacity="0.7"/>
+      <rect x="230" y="83" width="100" height="57" rx="4" fill="#87CEEB" opacity="0.7"/>
+      <path d="M340 140 L340 85 C372 88 396 108 400 140Z" fill="#87CEEB" opacity="0.7"/>
+      <!-- Window dividers -->
+      <rect x="228" y="83" width="3" height="57" fill="#2d2d2d" rx="2"/>
+      <rect x="338" y="83" width="3" height="57" fill="#2d2d2d" rx="2"/>
+      <!-- Yellow stripe -->
+      <rect x="60" y="185" width="440" height="20" rx="0" fill="#F4B400"/>
+      <!-- Wheels -->
+      <circle cx="155" cy="270" r="38" fill="#1a1a1a" stroke="#555" stroke-width="4"/>
+      <circle cx="155" cy="270" r="22" fill="#333"/>
+      <circle cx="155" cy="270" r="8" fill="#F4B400"/>
+      <circle cx="405" cy="270" r="38" fill="#1a1a1a" stroke="#555" stroke-width="4"/>
+      <circle cx="405" cy="270" r="22" fill="#333"/>
+      <circle cx="405" cy="270" r="8" fill="#F4B400"/>
+      <!-- Headlights -->
+      <ellipse cx="502" cy="205" rx="16" ry="10" fill="#fff" opacity="0.9"/>
+      <ellipse cx="502" cy="205" rx="10" ry="6" fill="#FFF9C4"/>
+      <!-- Tail lights -->
+      <ellipse cx="62" cy="205" rx="12" ry="8" fill="#e53935" opacity="0.85"/>
+      <!-- Door lines -->
+      <line x1="280" y1="145" x2="280" y2="255" stroke="#444" stroke-width="2.5"/>
+      <!-- SWIFTRIDE text on door -->
+      <text x="200" y="177" font-family="'Poppins', sans-serif" font-size="13" font-weight="800" fill="#F4B400" opacity="0.9">SWIFTRIDE TRAVELS</text>
+      <!-- Road lines -->
+      <rect x="0" y="290" width="560" height="10" fill="#222" rx="2"/>
+      <rect x="80" y="292" width="60" height="4" rx="2" fill="#F4B400" opacity="0.4"/>
+      <rect x="250" y="292" width="60" height="4" rx="2" fill="#F4B400" opacity="0.4"/>
+      <rect x="420" y="292" width="60" height="4" rx="2" fill="#F4B400" opacity="0.4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- BOOKING STRIP -->
+<div class="booking-strip reveal">
+  <div class="book-field">
+    <label>📍 Pickup Location</label>
+    <input type="text" placeholder="e.g. Vijayawada City" />
+  </div>
+  <div class="book-field">
+    <label>🏁 Drop Location</label>
+    <input type="text" placeholder="e.g. Hyderabad" />
+  </div>
+  <div class="book-field">
+    <label>📅 Travel Date</label>
+    <input type="date" />
+  </div>
+  <div class="book-field">
+    <label>🚗 Vehicle Type</label>
+    <select>
+      <option>Sedan (4 Seater)</option>
+      <option>SUV (6 Seater)</option>
+      <option>Traveller (12 Seater)</option>
+      <option>Bus (20+ Seater)</option>
+    </select>
+  </div>
+  <button class="book-submit" onclick="alert('Booking request received! We will call you shortly.')">Check Fare →</button>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-label">What We Offer</div>
+    <h2>Travel Solutions for Every Need</h2>
+    <p class="section-sub">From quick city hops to multi-day tours, we have the right vehicle and plan for your journey.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="svc-icon">🏙️</div>
+      <h3>Local City Rides</h3>
+      <p>Comfortable rides within Vijayawada and surrounding areas. Hourly packages and point-to-point service available.</p>
+      <a href="#contact" class="svc-link">Book Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🛣️</div>
+      <h3>Outstation Trips</h3>
+      <p>One-way and round-trip outstation travel to Hyderabad, Chennai, Bangalore, and all major Andhra Pradesh cities.</p>
+      <a href="#contact" class="svc-link">Book Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">✈️</div>
+      <h3>Airport Transfers</h3>
+      <p>Timely pickups and drops to Vijayawada International Airport. Flight tracking, 24/7 service, meet & greet.</p>
+      <a href="#contact" class="svc-link">Book Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🗺️</div>
+      <h3>Tour Packages</h3>
+      <p>Curated travel packages to Tirupati, Araku Valley, Borra Caves, Amaravati, and pilgrimage circuits.</p>
+      <a href="#contact" class="svc-link">Explore →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🏢</div>
+      <h3>Corporate Travel</h3>
+      <p>Monthly contracts, employee pick-up/drop, executive vehicles with dedicated relationship managers.</p>
+      <a href="#contact" class="svc-link">Get Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">💒</div>
+      <h3>Wedding & Events</h3>
+      <p>Fleet bookings for weddings, family functions, and group travel. Decorated vehicles on request.</p>
+      <a href="#contact" class="svc-link">Book Fleet →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet">
+  <div class="section-header reveal">
+    <div class="section-label">Our Fleet</div>
+    <h2>Choose Your Ride</h2>
+    <p class="section-sub">Well-maintained, AC-equipped vehicles to suit every budget and travel need.</p>
+  </div>
+  <div class="fleet-grid">
+    <div class="fleet-card reveal">
+      <div class="fleet-img">🚗<div class="fleet-badge">MOST POPULAR</div></div>
+      <div class="fleet-info">
+        <h3>Swift Dzire / Etios</h3>
+        <div class="fleet-type">Sedan · AC · Well-Maintained</div>
+        <div class="fleet-specs">
+          <div class="spec"><span class="spec-icon">👤</span> 4 Seats</div>
+          <div class="spec"><span class="spec-icon">🧳</span> 2 Bags</div>
+          <div class="spec"><span class="spec-icon">❄️</span> AC</div>
+        </div>
+        <div class="fleet-price">
+          <div class="price-tag">₹13<span>/km</span></div>
+          <button class="fleet-book" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book →</button>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal">
+      <div class="fleet-img">🚙<div class="fleet-badge">FAMILY PICK</div></div>
+      <div class="fleet-info">
+        <h3>Innova Crysta</h3>
+        <div class="fleet-type">SUV / MUV · AC · Premium</div>
+        <div class="fleet-specs">
+          <div class="spec"><span class="spec-icon">👤</span> 6 Seats</div>
+          <div class="spec"><span class="spec-icon">🧳</span> 4 Bags</div>
+          <div class="spec"><span class="spec-icon">❄️</span> AC</div>
+        </div>
+        <div class="fleet-price">
+          <div class="price-tag">₹18<span>/km</span></div>
+          <button class="fleet-book" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book →</button>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal">
+      <div class="fleet-img">🚐</div>
+      <div class="fleet-info">
+        <h3>Tempo Traveller</h3>
+        <div class="fleet-type">Mini Bus · AC · Group Travel</div>
+        <div class="fleet-specs">
+          <div class="spec"><span class="spec-icon">👤</span> 12 Seats</div>
+          <div class="spec"><span class="spec-icon">🧳</span> 8 Bags</div>
+          <div class="spec"><span class="spec-icon">❄️</span> AC</div>
+        </div>
+        <div class="fleet-price">
+          <div class="price-tag">₹28<span>/km</span></div>
+          <button class="fleet-book" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book →</button>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal">
+      <div class="fleet-img">🏎️<div class="fleet-badge">LUXURY</div></div>
+      <div class="fleet-info">
+        <h3>Toyota Fortuner</h3>
+        <div class="fleet-type">Premium SUV · AC · Executive</div>
+        <div class="fleet-specs">
+          <div class="spec"><span class="spec-icon">👤</span> 6 Seats</div>
+          <div class="spec"><span class="spec-icon">🧳</span> 4 Bags</div>
+          <div class="spec"><span class="spec-icon">⭐</span> VIP</div>
+        </div>
+        <div class="fleet-price">
+          <div class="price-tag">₹32<span>/km</span></div>
+          <button class="fleet-book" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book →</button>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal">
+      <div class="fleet-img">🚌</div>
+      <div class="fleet-info">
+        <h3>Mini Bus (20–35 Seats)</h3>
+        <div class="fleet-type">Bus · AC · Events & Tours</div>
+        <div class="fleet-specs">
+          <div class="spec"><span class="spec-icon">👤</span> 20–35</div>
+          <div class="spec"><span class="spec-icon">🧳</span> Undercarriage</div>
+          <div class="spec"><span class="spec-icon">❄️</span> AC</div>
+        </div>
+        <div class="fleet-price">
+          <div class="price-tag">₹55<span>/km</span></div>
+          <button class="fleet-book" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book →</button>
+        </div>
+      </div>
+    </div>
+    <div class="fleet-card reveal">
+      <div class="fleet-img">🚗</div>
+      <div class="fleet-info">
+        <h3>Ertiga / Marazzo</h3>
+        <div class="fleet-type">MPV · AC · Family</div>
+        <div class="fleet-specs">
+          <div class="spec"><span class="spec-icon">👤</span> 7 Seats</div>
+          <div class="spec"><span class="spec-icon">🧳</span> 3 Bags</div>
+          <div class="spec"><span class="spec-icon">❄️</span> AC</div>
+        </div>
+        <div class="fleet-price">
+          <div class="price-tag">₹16<span>/km</span></div>
+          <button class="fleet-book" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header reveal">
+    <div class="section-label">Why SwiftRide</div>
+    <h2>The Difference You'll Feel</h2>
+    <p class="section-sub">We don't just drive you — we care about your safety, comfort, and experience at every step.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">01</div>
+      <h3>Verified, Experienced Drivers</h3>
+      <p>All drivers are police-verified with 5+ years experience. Background checks and regular training are mandatory.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">02</div>
+      <h3>Transparent Pricing</h3>
+      <p>No hidden charges. Fixed rates for all routes. Get a full fare breakdown before confirming your booking.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">03</div>
+      <h3>24/7 Availability</h3>
+      <p>Round-the-clock service, 365 days a year. Early morning flights or late-night arrivals — we're always on call.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">04</div>
+      <h3>Well-Serviced Vehicles</h3>
+      <p>Every car undergoes monthly maintenance checks. Clean interiors, AC-serviced, and road-ready at all times.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">05</div>
+      <h3>Live Trip Tracking</h3>
+      <p>Share your trip link with family. Real-time location updates throughout your journey for peace of mind.</p>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">06</div>
+      <h3>Local Expertise</h3>
+      <p>Our drivers know every route, shortcut, and rest stop across Andhra Pradesh. Local knowledge, global service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header reveal">
+    <div class="section-label">Popular Routes</div>
+    <h2>Where Do You Want to Go?</h2>
+    <p class="section-sub">From Vijayawada, we cover all major outstation destinations across South India.</p>
+  </div>
+  <div class="dest-grid reveal">
+    <div class="dest-card"><div class="dest-icon">🕌</div><div class="dest-name">Hyderabad</div><div class="dest-dist">270 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🛕</div><div class="dest-name">Tirupati</div><div class="dest-dist">385 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🌊</div><div class="dest-name">Visakhapatnam</div><div class="dest-dist">340 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🏛️</div><div class="dest-name">Amaravati</div><div class="dest-dist">35 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🌄</div><div class="dest-name">Araku Valley</div><div class="dest-dist">430 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🌅</div><div class="dest-name">Ongole</div><div class="dest-dist">180 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🏖️</div><div class="dest-name">Chennai</div><div class="dest-dist">435 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🌿</div><div class="dest-name">Bangalore</div><div class="dest-dist">580 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🏟️</div><div class="dest-name">Kurnool</div><div class="dest-dist">215 km</div></div>
+    <div class="dest-card"><div class="dest-icon">⛵</div><div class="dest-name">Rajahmundry</div><div class="dest-dist">185 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🏔️</div><div class="dest-name">Borra Caves</div><div class="dest-dist">485 km</div></div>
+    <div class="dest-card"><div class="dest-icon">🕍</div><div class="dest-name">Guntur</div><div class="dest-dist">65 km</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-label">Customer Reviews</div>
+    <h2>Trusted by Thousands</h2>
+    <p class="section-sub">Real stories from real travelers who've experienced the SwiftRide difference.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Booked for my Hyderabad trip and the driver was 10 minutes early! Clean Innova, polite driver, and the fare matched exactly what was quoted. Will only use SwiftRide from now on."</p>
+      <div class="testi-author">
+        <div class="avatar">RK</div>
+        <div><div class="author-name">Ravi Kumar</div><div class="author-city">Vijayawada, AP</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Used their airport transfer for my early 4 AM flight. Driver was on time and knew the airport drop-off procedure. No hassle at all. Excellent service at such a low price."</p>
+      <div class="testi-author">
+        <div class="avatar">SL</div>
+        <div><div class="author-name">Sunita Lakshmi</div><div class="author-city">Guntur, AP</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"We booked a Tempo Traveller for our company offsite to Araku Valley. 14 of us, total comfort throughout. The driver knew all the scenic stops. Definitely booking again for our next event."</p>
+      <div class="testi-author">
+        <div class="avatar">PM</div>
+        <div><div class="author-name">Pradeep Mohan</div><div class="author-city">Corporate Client, Vijayawada</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★☆</div>
+      <p class="testi-text">"Reliable service for our family trip to Tirupati. The driver was respectful and knew exactly which parking to use. Car was clean. Slight delay in pickup but they called ahead to inform."</p>
+      <div class="testi-author">
+        <div class="avatar">VR</div>
+        <div><div class="author-name">Venkat Rao</div><div class="author-city">Vijayawada, AP</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"My parents travel to Hyderabad monthly for medical checkups. SwiftRide has been our only choice for 2 years. The drivers are patient, helpful, and trustworthy with elderly passengers."</p>
+      <div class="testi-author">
+        <div class="avatar">AN</div>
+        <div><div class="author-name">Annapurna Nair</div><div class="author-city">Vijayawada, AP</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Used them for my daughter's wedding convoy — 6 decorated cars arrived on time. The coordination was excellent and all the vehicles were beautifully presented. So happy!"</p>
+      <div class="testi-author">
+        <div class="avatar">KS</div>
+        <div><div class="author-name">Krishna Sekhar</div><div class="author-city">Amaravati, AP</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-label">Get in Touch</div>
+    <h2>Book Your Ride Today</h2>
+    <p class="section-sub">Fill in your details and we'll confirm your booking within 15 minutes. Or call/WhatsApp us directly.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="contact-item">
+        <div class="c-icon">📞</div>
+        <div>
+          <div class="c-label">Call Us Directly</div>
+          <div class="c-val">+91 98765 43210</div>
+          <div class="c-val" style="font-size:0.85rem;color:#888;margin-top:3px">+91 96780 12345</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">💬</div>
+        <div>
+          <div class="c-label">WhatsApp Booking</div>
+          <div class="c-val">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">✉️</div>
+        <div>
+          <div class="c-label">Email Us</div>
+          <div class="c-val">bookings@swiftridetravels.in</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label">Office Address</div>
+          <div class="c-val">12-4, Benz Circle,<br>Vijayawada – 520 010,<br>Andhra Pradesh, India</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">⏰</div>
+        <div>
+          <div class="c-label">Working Hours</div>
+          <div class="c-val">24 Hours · 7 Days a Week</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://wa.me/919876543210" target="_blank" class="btn-primary" style="font-size:0.85rem;padding:11px 22px;">💬 WhatsApp Now</a>
+        <a href="tel:+919876543210" class="btn-outline" style="font-size:0.85rem;padding:11px 22px;">📞 Call Now</a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full Name" /></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXXXXXXX" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Pickup Location</label><input type="text" placeholder="From where?" /></div>
+        <div class="form-group"><label>Drop Location</label><input type="text" placeholder="To where?" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Travel Date</label><input type="date" /></div>
+        <div class="form-group"><label>Trip Type</label>
+          <select>
+            <option>Local Ride</option>
+            <option>Outstation – One Way</option>
+            <option>Outstation – Round Trip</option>
+            <option>Airport Transfer</option>
+            <option>Tour Package</option>
+            <option>Corporate / Event</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Vehicle Preference</label>
+        <select>
+          <option>Sedan (₹13/km)</option>
+          <option>MPV / Ertiga (₹16/km)</option>
+          <option>Innova Crysta (₹18/km)</option>
+          <option>Fortuner – Premium (₹32/km)</option>
+          <option>Tempo Traveller (₹28/km)</option>
+          <option>Mini Bus (₹55/km)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Additional Notes</label><textarea rows="3" placeholder="Number of passengers, special requirements, luggage details..."></textarea></div>
+      <button class="form-submit" onclick="alert('✅ Booking request sent! Our team will call you within 15 minutes.')">Confirm Booking Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo" style="margin-bottom:10px;display:inline-flex;">
+        <div class="logo-icon">🚕</div>
+        <span>Swift<em>Ride</em></span>
+      </a>
+      <p>Vijayawada's most trusted cab and travel service since 2010. Safe, punctual, and affordable rides anywhere across Andhra Pradesh and South India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Local City Rides</a></li>
+        <li><a href="#services">Outstation Trips</a></li>
+        <li><a href="#services">Airport Transfers</a></li>
+        <li><a href="#services">Tour Packages</a></li>
+        <li><a href="#services">Corporate Travel</a></li>
+        <li><a href="#services">Wedding Fleet</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#fleet">Our Fleet</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#contact">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+        <li><a href="https://wa.me/919876543210">💬 WhatsApp Us</a></li>
+        <li><a href="mailto:bookings@swiftridetravels.in">✉️ Email Us</a></li>
+        <li><a href="#contact">📍 Benz Circle, Vijayawada</a></li>
+        <li><a href="#contact">⏰ 24×7 Available</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 SwiftRide Travels. All rights reserved. | GST: 37XXXXX1234X1ZX</p>
+    <div class="social-row">
+      <a href="#" class="social-btn" title="Facebook">f</a>
+      <a href="#" class="social-btn" title="Instagram">📷</a>
+      <a href="#" class="social-btn" title="YouTube">▶</a>
+      <a href="https://wa.me/919876543210" class="social-btn" title="WhatsApp">💬</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="https://wa.me/919876543210?text=Hi%20SwiftRide%2C%20I%20want%20to%20book%20a%20cab" target="_blank" class="float-wa" title="WhatsApp Booking">💬</a>
+  <a href="tel:+919876543210" class="float-call" title="Call Now">📞</a>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children
+  document.querySelectorAll('.services-grid, .fleet-grid, .why-grid, .testi-grid, .dest-grid').forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.07}s`;
+    });
+  });
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-links a, .nav-cta').forEach(link => {
+    link.addEventListener('click', () => document.getElementById('mainNav').classList.remove('open'));
+  });
+
+  // Set min date for date inputs
+  const today = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach(i => i.min = today);
+</script>
+</body>
+</html>
